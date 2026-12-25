@@ -12,6 +12,9 @@ games and the rest need no changes.
 
 It does not repair the card. If you have a warranty, use it first.
 
+For PyTorch models, [vramecc](https://github.com/ducln-me/vramecc) also checks and repairs the weights, for the
+errors that get through.
+
 ## Quick start
 
 You need Linux, Python 3.9+ and the NVIDIA driver. No CUDA toolkit, no Python packages, no root.
