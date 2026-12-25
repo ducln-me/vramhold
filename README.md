@@ -94,7 +94,10 @@ on our card, testing it again caused errors in memory outside it.
 - **It may not catch everything.** See the results above.
 - **No errors seen does not mean healthy.** Faults can be rare or need heat. Check again from time to time, and
   do not rely on a failing card where a wrong result matters.
-- **The driver could move held memory.** We have not seen it on Linux, but NVIDIA does not promise it.
+- **The driver could move held memory.** We have not seen it on Linux, but NVIDIA does not promise it. The author
+  of [vram-guard](https://github.com/Holozing1/vram-guard) saw it happen on Windows after sleep and resume: the held
+  memory was still allocated but no longer covered the fault. Sleep and resume are untested here; restart `vramhold`
+  after them.
 - **Memory in use during the scan is not covered**, including the driver's own.
 - **When vramhold stops, the memory is released.** It does not restart by itself: free the GPU, then start it.
 - It holds nothing if more than 15% of the memory looks bad (`--max-hold`).
@@ -115,7 +118,8 @@ on our card, testing it again caused errors in memory outside it.
 ## Related projects
 
 The idea is not new. `vramhold` started from [vramguard](https://github.com/PSthelyBlog/vramguard), which also has
-a desktop panel icon. [gpu-vram-quarantine](https://github.com/JoshBolding/gpu-vram-quarantine) tests with CUDA
+a desktop panel icon. [vram-guard](https://github.com/Holozing1/vram-guard) does the same job for Windows and documents
+pitfalls well. [gpu-vram-quarantine](https://github.com/JoshBolding/gpu-vram-quarantine) tests with CUDA
 kernels and holds only the blocks that failed; it needs the CUDA toolkit.
 [vram-lock](https://github.com/Keeo/vram-lock) is a small C++ tool with a Windows build. What `vramhold` adds is
 traffic across the whole memory during the test, holding complete regions, and the `status`, `run` and `install`
