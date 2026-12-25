@@ -121,6 +121,11 @@ kernels and holds only the blocks that failed; it needs the CUDA toolkit.
 traffic across the whole memory during the test, holding complete regions, and the `status`, `run` and `install`
 commands. [memtest_vulkan](https://github.com/GpuZelenograd/memtest_vulkan) is a good independent check.
 
+## Contributing
+
+Everyone is welcome: card reports, bug reports, documentation and code. [CONTRIBUTING.md](CONTRIBUTING.md) explains
+how to start and where help is needed.
+
 ## License
 
 [MIT](LICENSE)

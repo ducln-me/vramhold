@@ -1,6 +1,5 @@
 name: Report a card
 description: Tell us how vramhold did on your GPU, whether it worked or not
-labels: [card report]
 body:
   - type: input
     id: system
