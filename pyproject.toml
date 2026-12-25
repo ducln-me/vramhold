@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vramhold"
+description = "Find faulty video memory on NVIDIA GPUs and keep programs away from it"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["gpu", "vram", "nvidia", "cuda", "memory", "faulty"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: GPU :: NVIDIA CUDA", "Operating System :: POSIX :: Linux"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/ducln-me/vramhold"
+
+[project.scripts]
+vramhold = "vramhold:main"
+
+[tool.setuptools]
+py-modules = ["vramhold"]
+
+[tool.setuptools.dynamic]
+version = { attr = "vramhold.__version__" }
+
+[tool.ruff]
+line-length = 120
+lint.select = ["E", "F", "W", "I", "B"]
+lint.ignore = ["B905"]

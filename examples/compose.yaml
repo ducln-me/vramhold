@@ -1,0 +1,23 @@
+# The faulty memory is held for the whole machine, not only for these containers.
+services:
+  vramhold:
+    build: ..
+    command: hold --mode normal
+    restart: "no" # after a crash, free the GPU first and then start it again
+    stop_grace_period: 30s
+    volumes: ["/run/vramhold:/run/vramhold"]
+    healthcheck:
+      # Exit code 10 means that no fault was seen and vramhold has stopped.
+      test: ["CMD", "python3", "/opt/vramhold/vramhold.py", "status"]
+      interval: 30s
+      start_period: 30m
+    deploy: &gpu
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  my-gpu-app:
+    image: my-gpu-app
+    depends_on:
+      vramhold: { condition: service_healthy }
+    deploy: *gpu

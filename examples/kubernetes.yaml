@@ -1,0 +1,28 @@
+# UNTESTED example. Build and push the image yourself first.
+# It asks for no nvidia.com/gpu resource, because that would take the GPU away
+# from your workloads. It needs the "nvidia" runtime class instead.
+# Kubernetes does not start it before other GPU pods by itself: drain the node,
+# or keep a taint on it until "vramhold status" succeeds.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: vramhold, namespace: kube-system }
+spec:
+  selector: { matchLabels: { app: vramhold } }
+  template:
+    metadata: { labels: { app: vramhold } }
+    spec:
+      runtimeClassName: nvidia
+      priorityClassName: system-node-critical
+      nodeSelector: { vramhold: "true" } # label only the nodes with a faulty card
+      containers:
+        - name: vramhold
+          image: REGISTRY/vramhold:0.1.0
+          args: [hold, --mode, normal]
+          env: [{ name: NVIDIA_VISIBLE_DEVICES, value: all }]
+          readinessProbe:
+            exec: { command: [python3, /opt/vramhold/vramhold.py, status] }
+            periodSeconds: 30
+          volumeMounts: [{ name: state, mountPath: /run/vramhold }]
+      volumes:
+        - name: state
+          hostPath: { path: /run/vramhold, type: DirectoryOrCreate }

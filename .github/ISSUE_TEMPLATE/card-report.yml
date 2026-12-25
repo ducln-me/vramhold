@@ -1,0 +1,20 @@
+name: Report a card
+description: Tell us how vramhold did on your GPU, whether it worked or not
+labels: [card report]
+body:
+  - type: input
+    id: system
+    attributes: { label: System, placeholder: "RTX 3090, driver 550, Ubuntu 24.04, Docker" }
+    validations: { required: true }
+  - type: textarea
+    id: scan
+    attributes:
+      label: Scan report
+      description: Output of "vramhold scan --json". The GPU's UUID is hidden by default.
+      render: json
+    validations: { required: true }
+  - type: textarea
+    id: after
+    attributes:
+      label: With the hold active
+      description: Did another tester (for example memtest_vulkan) still find errors? How long did it run?
